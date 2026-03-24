@@ -1,0 +1,371 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dashboard Siswa</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#f4f6f9;
+display:flex;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+width:220px;
+background:#2c3e50;
+color:white;
+height:100vh;
+padding-top:20px;
+position:fixed;
+}
+
+.sidebar h2{
+text-align:center;
+margin-bottom:20px;
+}
+
+.sidebar button{
+width:100%;
+padding:12px;
+border:none;
+background:none;
+color:white;
+text-align:left;
+padding-left:20px;
+cursor:pointer;
+font-size:14px;
+}
+
+.sidebar button:hover{
+background:#34495e;
+}
+
+/* CONTENT */
+
+.main{
+margin-left:220px;
+padding:20px;
+width:100%;
+}
+
+.header{
+background:#2c7be5;
+color:white;
+padding:15px;
+border-radius:5px;
+margin-bottom:20px;
+}
+
+.section{
+display:none;
+background:white;
+padding:20px;
+border-radius:5px;
+box-shadow:0 0 5px rgba(0,0,0,0.1);
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:10px;
+}
+
+table,th,td{
+border:1px solid #ccc;
+}
+
+th,td{
+padding:8px;
+text-align:center;
+}
+
+.logout{
+margin-top:20px;
+}
+
+.logout button{
+background:red;
+color:white;
+border:none;
+padding:10px 20px;
+border-radius:5px;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<h2>Siswa</h2>
+
+<button onclick="showMenu('beranda')">🏠 Beranda</button>
+<button onclick="showMenu('presensi')">📅 Presensi</button>
+<button onclick="showMenu('datasiswa')">👨‍🎓 Data Siswa</button>
+<button onclick="showMenu('guru')">👩‍🏫 Guru & Wali</button>
+<button onclick="showMenu('kbm')">📚 KBM</button>
+<button onclick="showMenu('asesmen')">📝 Asesmen</button>
+<button onclick="showMenu('jadwal')">🕒 Jadwal</button>
+<button onclick="showMenu('kesepakatan')">📜 Kesepakatan</button>
+
+<div class="logout">
+<a href="index.html">
+<button>🚪 Keluar</button>
+</a>
+</div>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+<div class="header">
+<h1>Dashboard Siswa</h1>
+<p>Pusat Informasi dan Jaringan Belajar Smaba</p>
+</div>
+
+<!-- BERANDA -->
+
+<div id="beranda" class="section">
+
+<h2>Beranda</h2>
+
+<p>Selamat datang di dashboard siswa.</p>
+
+<ul>
+<li>📅 Presensi harian</li>
+<li>📚 Kegiatan belajar</li>
+<li>📝 Nilai asesmen</li>
+<li>🕒 Jadwal pelajaran</li>
+</ul>
+
+</div>
+
+<!-- PRESENSI -->
+
+<div id="presensi" class="section">
+
+<h2>Presensi</h2>
+
+<table>
+
+<tr>
+<th>Tanggal</th>
+<th>Status</th>
+</tr>
+
+<tr>
+<td>10 Juni</td>
+<td>Hadir</td>
+</tr>
+
+<tr>
+<td>11 Juni</td>
+<td>Hadir</td>
+</tr>
+
+<tr>
+<td>12 Juni</td>
+<td>Izin</td>
+</tr>
+
+</table>
+
+</div>
+
+<!-- DATA SISWA -->
+
+<div id="datasiswa" class="section">
+
+<h2>Data Siswa</h2>
+
+<table>
+
+<tr>
+<th>NIS</th>
+<th>Nama</th>
+<th>Kelas</th>
+<th>Alamat</th>
+</tr>
+
+<tr>
+<td>1001</td>
+<td>Ahmad</td>
+<td>X IPA 1</td>
+<td>Batangan</td>
+</tr>
+
+</table>
+
+</div>
+
+<!-- GURU -->
+
+<div id="guru" class="section">
+
+<h2>Data Guru & Wali Kelas</h2>
+
+<table>
+
+<tr>
+<th>Nama</th>
+<th>Mata Pelajaran</th>
+<th>Status</th>
+</tr>
+
+<tr>
+<td>Budi</td>
+<td>Matematika</td>
+<td>Wali Kelas</td>
+</tr>
+
+<tr>
+<td>Rina</td>
+<td>Bahasa Indonesia</td>
+<td>Guru Mapel</td>
+</tr>
+
+</table>
+
+</div>
+
+<!-- KBM -->
+
+<div id="kbm" class="section">
+
+<h2>Kegiatan Belajar Mengajar</h2>
+
+<table>
+
+<tr>
+<th>Hari</th>
+<th>Pelajaran</th>
+<th>Guru</th>
+</tr>
+
+<tr>
+<td>Senin</td>
+<td>Matematika</td>
+<td>Budi</td>
+</tr>
+
+<tr>
+<td>Selasa</td>
+<td>Bahasa Indonesia</td>
+<td>Rina</td>
+</tr>
+
+</table>
+
+</div>
+
+<!-- ASESMEN -->
+
+<div id="asesmen" class="section">
+
+<h2>Asesmen</h2>
+
+<table>
+
+<tr>
+<th>Mata Pelajaran</th>
+<th>Nilai</th>
+</tr>
+
+<tr>
+<td>Matematika</td>
+<td>85</td>
+</tr>
+
+<tr>
+<td>Bahasa Indonesia</td>
+<td>88</td>
+</tr>
+
+</table>
+
+</div>
+
+<!-- JADWAL -->
+
+<div id="jadwal" class="section">
+
+<h2>Jadwal Pelajaran</h2>
+
+<table>
+
+<tr>
+<th>Hari</th>
+<th>Jam</th>
+<th>Pelajaran</th>
+</tr>
+
+<tr>
+<td>Senin</td>
+<td>07:00</td>
+<td>Matematika</td>
+</tr>
+
+<tr>
+<td>Selasa</td>
+<td>07:00</td>
+<td>Bahasa Indonesia</td>
+</tr>
+
+</table>
+
+</div>
+
+<!-- KESEPAKATAN -->
+
+<div id="kesepakatan" class="section">
+
+<h2>Kesepakatan Kelas</h2>
+
+<ul>
+
+<li>Datang tepat waktu</li>
+<li>Menghormati guru</li>
+<li>Tidak menggunakan HP saat pelajaran</li>
+<li>Menjaga kebersihan kelas</li>
+
+</ul>
+
+</div>
+
+</div>
+
+<script>
+
+function showMenu(id){
+
+let sections=document.querySelectorAll(".section");
+
+sections.forEach(function(sec){
+sec.style.display="none";
+});
+
+document.getElementById(id).style.display="block";
+
+}
+
+showMenu("beranda");
+
+</script>
+
+</body>
+</html>
+```

@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Admin Sekolah</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#f4f6f9;
+display:flex;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+width:260px;
+background:#1f2d3d;
+color:white;
+height:100vh;
+position:fixed;
+}
+
+.sidebar h2{
+text-align:center;
+padding:15px;
+border-bottom:1px solid #3a4a5a;
+}
+
+.sidebar button{
+width:100%;
+background:none;
+border:none;
+color:white;
+padding:14px;
+text-align:left;
+font-size:14px;
+cursor:pointer;
+}
+
+.sidebar button:hover{
+background:#32465a;
+}
+
+/* MAIN */
+
+.main{
+margin-left:260px;
+padding:20px;
+width:100%;
+}
+
+.header{
+background:#007bff;
+color:white;
+padding:15px;
+border-radius:6px;
+margin-bottom:20px;
+}
+
+/* SUBMENU AREA */
+
+.submenu-area{
+margin-top:20px;
+background:white;
+padding:20px;
+border-radius:6px;
+box-shadow:0 0 5px rgba(0,0,0,0.1);
+}
+
+.submenu-area a{
+display:block;
+padding:10px;
+margin:5px 0;
+background:#e9ecef;
+text-decoration:none;
+color:black;
+border-radius:5px;
+}
+
+.submenu-area a:hover{
+background:#d6d8db;
+}
+
+</style>
+
+<script>
+
+function showSubmenu(menu){
+
+let area=document.getElementById("submenu");
+let html="";
+
+/* BERANDA */
+
+if(menu==="beranda"){
+html=`
+<h3>Menu Beranda</h3>
+<a href="kegiatan_sekolah.html">Kegiatan Sekolah</a>
+<a href="artikel.html">Artikel</a>
+<a href="pengumuman.html">Pengumuman</a>
+<a href="galeri.html">Galeri</a>
+`;
+}
+
+/* PROFIL */
+
+if(menu==="profil"){
+html=`
+<h3>Profil Sekolah</h3>
+<a href="sejarah.html">Sejarah Sekolah</a>
+<a href="visi_misi.html">Visi dan Misi</a>
+<a href="fasilitas.html">Fasilitas Sekolah</a>
+`;
+}
+
+/* GURU */
+
+if(menu==="guru"){
+html=`
+<h3>Managemen Guru</h3>
+<a href="data_guru.html">Data Guru</a>
+<a href="guru_wali.html">Guru Wali</a>
+<a href="jurnal_pembelajaran.html">Jurnal Pembelajaran</a>
+<a href="atp.html">Alur Tujuan Pembelajaran</a>
+<a href="modul_ajar.html">Modul Ajar</a>
+<a href="jadwal_pelajaran.html">Jadwal Pelajaran</a>
+<a href="laporan_penilaian.html">Laporan Penilaian</a>
+`;
+}
+
+/* KARYAWAN */
+
+if(menu==="karyawan"){
+html=`
+<h3>Managemen Karyawan</h3>
+<a href="data_karyawan.html">Data Karyawan</a>
+`;
+}
+
+/* SISWA */
+
+if(menu==="siswa"){
+html=`
+<h3>Managemen Siswa</h3>
+<a href="data_siswa.html">Data Siswa</a>
+<a href="jadwal_siswa.html">Jadwal Pelajaran</a>
+<a href="presensi_siswa.html">Presensi Siswa</a>
+<a href="prestasi_siswa.html">Prestasi Siswa</a>
+<a href="kesepakatan_siswa.html">Kesepakatan Siswa</a>
+`;
+}
+
+/* ALUMNI */
+
+if(menu==="alumni"){
+html=`
+<h3>Managemen Alumni</h3>
+<a href="data_alumni.html">Data Alumni</a>
+<a href="kegiatan_alumni.html">Kegiatan Alumni</a>
+`;
+}
+
+/* PEMBELAJARAN */
+
+if(menu==="pembelajaran"){
+html=`
+<h3>Pembelajaran</h3>
+<a href="kegiatan_pembelajaran.html">Kegiatan Pembelajaran</a>
+<a href="intrakurikuler.html">Kegiatan Intrakurikuler</a>
+<a href="literasi.html">Kegiatan Literasi</a>
+<a href="ekstrakurikuler.html">Kegiatan Ekstrakurikuler</a>
+`;
+}
+
+/* PENILAIAN */
+
+if(menu==="penilaian"){
+html=`
+<h3>Penilaian</h3>
+<a href="ash.html">Asesmen Sumatif Harian</a>
+<a href="ass.html">Asesmen Sumatif Akhir Semester</a>
+<a href="ast.html">Asesmen Sumatif Akhir Tahun</a>
+<a href="asj.html">Asesmen Sumatif Akhir Jenjang</a>
+`;
+}
+
+/* ADMINISTRASI */
+
+if(menu==="administrasi"){
+html=`
+<h3>Administrasi</h3>
+<a href="persuratan.html">Administrasi Persuratan</a>
+<a href="kepegawaian.html">Administrasi Kepegawaian</a>
+<a href="kesiswaan.html">Administrasi Kesiswaan</a>
+<a href="kurikulum.html">Administrasi Kurikulum</a>
+<a href="sarpras.html">Administrasi Sarana Prasarana</a>
+<a href="humas.html">Administrasi Kehumasan</a>
+`;
+}
+
+/* KOMUNIKASI */
+
+if(menu==="komunikasi"){
+html=`
+<h3>Komunikasi</h3>
+<a href="komunikasi_guru.html">Komunikasi Guru</a>
+<a href="komunikasi_siswa.html">Komunikasi Siswa</a>
+<a href="komunikasi_ortu.html">Komunikasi Orang Tua</a>
+<a href="komunikasi_pengunjung.html">Komunikasi Pengunjung</a>
+`;
+}
+
+/* PENGATURAN SISTEM */
+
+if(menu==="pengaturan"){
+html=`
+<h3>Pengaturan Sistem</h3>
+<a href="pengaturan_sistem.html">Pengaturan Sistem</a>
+<a href="pengaturan_profil.html">Pengaturan Profil</a>
+<a href="pengaturan_keamanan.html">Pengaturan Keamanan</a>
+<a href="kelola_user.html">Kelola User & Password</a>
+`;
+}
+area.innerHTML=html;
+
+}
+
+</script>
+
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<h2>ADMIN SEKOLAH</h2>
+
+<button onclick="showSubmenu('beranda')">🏠 Beranda</button>
+<button onclick="showSubmenu('profil')">🏫 Profil Sekolah</button>
+<button onclick="showSubmenu('guru')">👩‍🏫 Managemen Guru</button>
+<button onclick="showSubmenu('karyawan')">👨‍💼 Managemen Karyawan</button>
+<button onclick="showSubmenu('siswa')">👨‍🎓 Managemen Siswa</button>
+<button onclick="showSubmenu('alumni')">🎓 Managemen Alumni</button>
+<button onclick="showSubmenu('pembelajaran')">📚 Pembelajaran</button>
+<button onclick="showSubmenu('penilaian')">📝 Penilaian</button>
+<button onclick="showSubmenu('administrasi')">📂 Administrasi</button>
+<button onclick="showSubmenu('komunikasi')">💬 Komunikasi</button>
+
+<button onclick="showSubmenu('pengaturan')">⚙️ Pengaturan Sistem</button>
+<button onclick="location.href='index.html'">🚪 Keluar</button>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+<div class="header">
+<h1>Pusat Informasi dan Jaringan Belajar Smaba</h1>
+<p>Kumandang: Kreatif, Ulet, Mandiri, Alim, Nalar, Dedikatif, Anggun</p>
+</div>
+
+<p>Silakan pilih menu di sebelah kiri untuk mengelola sistem sekolah.</p>
+
+<div id="submenu" class="submenu-area">
+<p>Menu akan muncul di sini.</p>
+</div>
+
+</div>
+
+</body>
+</html>

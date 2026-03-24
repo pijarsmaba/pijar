@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard Pengunjung</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial;
+background:#f4f6f9;
+display:flex;
+}
+
+.sidebar{
+width:230px;
+background:#2c3e50;
+color:white;
+height:100vh;
+position:fixed;
+padding-top:20px;
+}
+
+.sidebar h2{
+text-align:center;
+}
+
+.sidebar button{
+width:100%;
+padding:12px;
+border:none;
+background:none;
+color:white;
+text-align:left;
+padding-left:20px;
+cursor:pointer;
+}
+
+.sidebar button:hover{
+background:#34495e;
+}
+
+.main{
+margin-left:230px;
+padding:20px;
+width:100%;
+}
+
+.header{
+background:#17a2b8;
+color:white;
+padding:15px;
+border-radius:5px;
+margin-bottom:20px;
+}
+
+.section{
+display:none;
+background:white;
+padding:20px;
+border-radius:5px;
+box-shadow:0 0 6px rgba(0,0,0,0.1);
+}
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+gap:15px;
+}
+
+.card{
+background:#e9ecef;
+padding:20px;
+border-radius:8px;
+text-align:center;
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:10px;
+}
+
+table,th,td{
+border:1px solid #ccc;
+}
+
+th,td{
+padding:8px;
+text-align:center;
+}
+
+button{
+cursor:pointer;
+padding:6px 10px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<h2>Pengunjung</h2>
+
+<button onclick="showMenu('beranda')">🏠 Beranda</button>
+<button onclick="showMenu('profil')">🏫 Profil Sekolah</button>
+<button onclick="showMenu('guru')">👩‍🏫 Informasi Guru</button>
+<button onclick="showMenu('siswa')">👩‍🏫 Informasi Siswa</button>
+<button onclick="showMenu('fasilitas')">🏢 Fasilitas</button>
+<button onclick="showMenu('kegiatan')">📚 Kegiatan Sekolah</button>
+<button onclick="showMenu('pengumuman')">📢 Pengumuman</button>
+<button onclick="showMenu('kontak')">☎️ Kontak Sekolah</button>
+
+<div class="logout">
+<a href="index.html">
+<button>🔙 Kembali ke Login</button>
+</a>
+</div>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+<div class="header">
+<h1>Dashboard Pengunjung</h1>
+<p>Pusat Informasi dan Jaringan Belajar Smaba</p>
+</div>
+
+<!-- BERANDA -->
+
+<div id="beranda" class="section">
+
+<h2>Beranda</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3 id="totalSiswa">0</h3>
+<p>Siswa</p>
+</div>
+
+<div class="card">
+<h3 id="totalGuru">0</h3>
+<p>Guru</p>
+</div>
+
+<div class="card">
+<h3>27</h3>
+<p>Kelas</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- PROFIL -->
+
+<div id="profil" class="section">
+
+<h2>Profil Sekolah</h2>
+
+<h3>Sejarah Sekolah</h3>
+<p>Sekolah ini didirikan pada tahun 2005 dan terus berkembang menjadi sekolah yang unggul dalam bidang akademik dan karakter.</p>
+
+<h3>Visi</h3>
+<p>Terwujudnya peserta didik berkarakter mulia, berprestasi, berbudaya dan berdaya saing global.</p>
+
+<h3>Misi</h3>
+<ul>
+
+<li>Menumbuhkan karakter mulia melalui pembiasaan berakhlak, budaya tata krama, dan penguatan nilai-nilai religius.</li>
+<li>Menyelenggarakan pembelajaran yang berkualitas, kreatif, dan berorientasi pada prestasi akademik maupun nonakademik.</li>
+<li>Mengembangkan budaya sekolah yang unggul dan berkepribadian luhur melalui kegiatan pelestarian nilai budaya bangsa dan  lokal.</li>
+<li>Terwujudnya budaya sekolah yang aman dan nyawan.</li>
+<li>Mewujudkan budaya sekolah yang sehat dan peduli lingkungan melalui budaya hidup bersih, sehat,  dan program berbasis lingkungan.</li>
+<li>Menguatkan kemampuan peserta didik untuk berdaya saing global melalui peningkatan keterampilan digital, literasi dan numerasi.</li>
+<li>Menguatkan kemampuan peserta didik untuk berdaya saing global melalui peningkatan keterampilan digital, literasi dan numerasi.
+<li>Mengembangkan tata kelola sekolah dan kemitraan dengan masyarakat, dunia usaha, dunia kerja, dan perguruan tinggi untuk memperluas jejaring dan pengalaman belajar peserta didik.
+    
+</ul>
+
+</div>
+
+<!-- GURU -->
+
+<div id="guru" class="section">
+
+<h2>Manajemen Data Guru</h2>
+
+<button onclick="downloadTemplate()">📥 Template</button>
+<button onclick="tambahGuru()">➕ Tambah Guru</button>
+
+<input type="file" id="excelFile">
+
+<input type="text" id="searchInput" placeholder="Cari guru..." onkeyup="searchGuru()">
+
+<button onclick="exportExcel()">📊 Export</button>
+
+<table id="guruTable">
+
+<thead>
+
+<tr>
+<th>No</th>
+<th>Nama</th>
+<th>Jabatan</th>
+<th>Mata Pelajaran</th>
+<th>Aksi</th>
+</tr>
+
+</thead>
+
+<tbody></tbody>
+
+</table>
+
+</div>
+
+<!-- SISWA -->
+
+<div id="siswa" class="section">
+
+<h2>Manajemen Data Siswa</h2>
+<button onclick="templateSiswa()">📥 Template</button>
+<button onclick="tambahSiswa()">➕ Tambah Siswa</button>
+
+<input type="file" id="excelSiswa">
+
+<input type="text" id="searchSiswa" placeholder="Cari siswa..." onkeyup="searchSiswa()">
+
+<button onclick="exportSiswa()">📊 Export</button>
+
+<table id="siswaTable">
+
+<thead>
+
+<tr>
+<th>No</th>
+<th>NIS</th>
+<th>Nama</th>
+<th>Kelas</th>
+<th>Aksi</th>
+</tr>
+
+</thead>
+
+<tbody></tbody>
+
+</table>
+
+</div>
+
+<!-- FASILITAS -->
+
+<div id="fasilitas" class="section">
+
+<h2>Fasilitas Sekolah</h2>
+
+<ul>
+<li>Laboratorium Komputer</li>
+<li>Perpustakaan</li>
+<li>Lapangan Olahraga</li>
+<li>Ruang Multimedia</li>
+</ul>
+
+</div>
+
+<!-- KEGIATAN -->
+
+<div id="kegiatan" class="section">
+
+<h2>Kegiatan Sekolah</h2>
+
+<ul>
+<li>Lomba Sains</li>
+<li>Pramuka</li>
+<li>Olimpiade Matematika</li>
+</ul>
+
+</div>
+
+<!-- PENGUMUMAN -->
+
+<div id="pengumuman" class="section">
+
+<h2>Pengumuman</h2>
+
+<ul>
+<li>Penerimaan siswa baru dibuka</li>
+<li>Ujian semester dimulai 10 Juni</li>
+</ul>
+
+</div>
+
+<!-- KONTAK -->
+
+<div id="kontak" class="section">
+
+<h2>Kontak Sekolah</h2>
+
+<p>Alamat : Jalan Raya Juwana-Rembang Kilometer 8 Batangan, Kab Pati, Jawa Tengah Kode Pos 59186</p>
+<p>Telepon : 0295-4746444</p>
+<p>Website : https://sman1batangan.sch.id</p>
+<p>Email : smabatangan.pati@gmail.com</p>
+
+</div>
+
+</div>
+
+<script>
+
+function showMenu(id){
+
+document.querySelectorAll(".section").forEach(s=>{
+s.style.display="none"
+});
+
+document.getElementById(id).style.display="block"
+
+}
+
+showMenu("beranda")
+
+/* DATA GURU */
+
+let dataGuru = JSON.parse(localStorage.getItem("dataGuru")) || []
+
+function simpan(){
+
+localStorage.setItem("dataGuru",JSON.stringify(dataGuru))
+
+updateTotal()
+
+}
+
+function updateTotal(){
+
+document.getElementById("totalGuru").innerText=dataGuru.length
+
+}
+
+function renderTable(){
+
+let tbody=document.querySelector("#guruTable tbody")
+
+tbody.innerHTML=""
+
+dataGuru.forEach((g,i)=>{
+
+let row=`
+
+<tr>
+
+<td>${i+1}</td>
+
+<td contenteditable="true" oninput="edit(${i},'Nama',this.innerText)">
+${g.Nama||""}
+</td>
+
+<td contenteditable="true" oninput="edit(${i},'Jabatan',this.innerText)">
+${g.Jabatan||""}
+</td>
+
+<td contenteditable="true" oninput="edit(${i},'Guru Mata Pelajaran',this.innerText)">
+${g["Guru Mata Pelajaran"]||""}
+</td>
+
+<td>
+
+<button onclick="hapus(${i})">🗑</button>
+
+</td>
+
+</tr>
+
+`
+
+tbody.innerHTML+=row
+
+})
+
+updateTotal()
+
+}
+
+function edit(i,f,v){
+
+dataGuru[i][f]=v
+
+simpan()
+
+}
+
+function hapus(i){
+
+if(confirm("Hapus data?")){
+
+dataGuru.splice(i,1)
+
+simpan()
+
+renderTable()
+
+}
+
+}
+
+function tambahGuru(){
+
+let nama=prompt("Nama Guru")
+
+let jabatan=prompt("Jabatan")
+
+let mapel=prompt("Mata Pelajaran")
+
+if(!nama) return
+
+dataGuru.push({
+
+Nama:nama,
+Jabatan:jabatan,
+"Guru Mata Pelajaran":mapel
+
+})
+
+simpan()
+
+renderTable()
+
+}
+
+/* SEARCH */
+
+function searchGuru(){
+
+let val=document.getElementById("searchInput").value.toLowerCase()
+
+document.querySelectorAll("#guruTable tbody tr").forEach(r=>{
+
+let nama=r.cells[1].innerText.toLowerCase()
+
+r.style.display=nama.includes(val)?"":"none"
+
+})
+
+}
+
+/* EXPORT */
+
+function exportExcel(){
+
+let wb=XLSX.utils.book_new()
+
+let ws=XLSX.utils.json_to_sheet(dataGuru)
+
+XLSX.utils.book_append_sheet(wb,ws,"Guru")
+
+XLSX.writeFile(wb,"data_guru.xlsx")
+
+}
+
+/* TEMPLATE */
+
+function downloadTemplate(){
+
+let template=[
+
+{No:1,Nama:"Ahmad",Jabatan:"Guru","Guru Mata Pelajaran":"Matematika"}
+
+]
+
+let wb=XLSX.utils.book_new()
+
+let ws=XLSX.utils.json_to_sheet(template)
+
+XLSX.utils.book_append_sheet(wb,ws,"Template")
+
+XLSX.writeFile(wb,"template_guru.xlsx")
+
+}
+
+/* IMPORT */
+
+document.getElementById("excelFile").addEventListener("change",function(e){
+
+let file=e.target.files[0]
+
+let reader=new FileReader()
+
+reader.onload=function(evt){
+
+let data=new Uint8Array(evt.target.result)
+
+let wb=XLSX.read(data,{type:"array"})
+
+let sheet=wb.Sheets[wb.SheetNames[0]]
+
+dataGuru=XLSX.utils.sheet_to_json(sheet)
+
+simpan()
+
+renderTable()
+
+}
+
+reader.readAsArrayBuffer(file)
+
+})
+
+renderTable()
+
+</script>
+</div>
+
+<script>
+
+function showMenu(id){
+
+document.querySelectorAll(".section").forEach(s=>{
+s.style.display="none"
+});
+
+document.getElementById(id).style.display="block"
+
+}
+
+/* DATA SISWA */
+
+let dataSiswa = JSON.parse(localStorage.getItem("dataSiswa")) || []
+
+function simpanSiswa(){
+localStorage.setItem("dataSiswa",JSON.stringify(dataSiswa))
+updateTotalSiswa()
+}
+
+function updateTotalSiswa(){
+document.getElementById("totalSiswa").innerText=dataSiswa.length
+}
+
+function renderSiswa(){
+
+let tbody=document.querySelector("#siswaTable tbody")
+tbody.innerHTML=""
+
+dataSiswa.forEach((s,i)=>{
+
+let row=`
+
+<tr>
+
+<td>${i+1}</td>
+
+<td contenteditable="true" oninput="editSiswa(${i},'Nis',this.innerText)">
+${s.Nis||""}
+</td>
+
+<td contenteditable="true" oninput="editSiswa(${i},'Nama',this.innerText)">
+${s.Nama||""}
+</td>
+
+<td contenteditable="true" oninput="editSiswa(${i},'Kelas',this.innerText)">
+${s.Kelas||""}
+</td>
+
+<td>
+<button onclick="hapusSiswa(${i})">🗑</button>
+</td>
+
+</tr>
+
+`
+
+tbody.innerHTML+=row
+
+})
+
+updateTotalSiswa()
+
+}
+
+function editSiswa(i,f,v){
+dataSiswa[i][f]=v
+simpanSiswa()
+}
+
+function hapusSiswa(i){
+
+if(confirm("Hapus data?")){
+
+dataSiswa.splice(i,1)
+simpanSiswa()
+renderSiswa()
+
+}
+
+}
+
+function tambahSiswa(){
+
+let nis=prompt("NIS")
+let nama=prompt("Nama Siswa")
+let kelas=prompt("Kelas")
+
+if(!nis) return
+
+dataSiswa.push({
+Nis:nis,
+Nama:nama,
+Kelas:kelas
+})
+
+simpanSiswa()
+renderSiswa()
+
+}
+
+/* SEARCH SISWA */
+
+function searchSiswa(){
+
+let val=document.getElementById("searchSiswa").value.toLowerCase()
+
+document.querySelectorAll("#siswaTable tbody tr").forEach(r=>{
+
+let nama=r.cells[2].innerText.toLowerCase()
+
+r.style.display=nama.includes(val)?"":"none"
+
+})
+
+}
+
+/* EXPORT SISWA */
+
+function exportSiswa(){
+
+let wb=XLSX.utils.book_new()
+let ws=XLSX.utils.json_to_sheet(dataSiswa)
+
+XLSX.utils.book_append_sheet(wb,ws,"Siswa")
+
+XLSX.writeFile(wb,"data_siswa.xlsx")
+
+}
+
+/* TEMPLATE SISWA */
+
+function templateSiswa(){
+
+let template=[
+{Nis:"12345",Nama:"Ahmad",Kelas:"XII IPA 1"}
+]
+
+let wb=XLSX.utils.book_new()
+let ws=XLSX.utils.json_to_sheet(template)
+
+XLSX.utils.book_append_sheet(wb,ws,"Template")
+
+XLSX.writeFile(wb,"template_siswa.xlsx")
+
+}
+
+/* IMPORT SISWA */
+
+document.getElementById("excelSiswa").addEventListener("change",function(e){
+
+let file=e.target.files[0]
+
+let reader=new FileReader()
+
+reader.onload=function(evt){
+
+let data=new Uint8Array(evt.target.result)
+
+let wb=XLSX.read(data,{type:"array"})
+let sheet=wb.Sheets[wb.SheetNames[0]]
+
+dataSiswa=XLSX.utils.sheet_to_json(sheet)
+
+simpanSiswa()
+renderSiswa()
+
+}
+
+reader.readAsArrayBuffer(file)
+
+})
+
+renderSiswa()
+</script>
+
+</body>
+</html>

@@ -1,0 +1,350 @@
+```html
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Dashboard Orang Tua</title>
+
+<style>
+
+body{
+margin:0;
+font-family:Arial, sans-serif;
+background:#f4f6f9;
+display:flex;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+width:230px;
+background:#34495e;
+color:white;
+height:100vh;
+position:fixed;
+padding-top:20px;
+}
+
+.sidebar h2{
+text-align:center;
+margin-bottom:20px;
+}
+
+.sidebar button{
+width:100%;
+padding:12px;
+border:none;
+background:none;
+color:white;
+text-align:left;
+padding-left:20px;
+font-size:14px;
+cursor:pointer;
+}
+
+.sidebar button:hover{
+background:#3f5f7a;
+}
+
+/* MAIN CONTENT */
+
+.main{
+margin-left:230px;
+padding:20px;
+width:100%;
+}
+
+.header{
+background:#28a745;
+color:white;
+padding:15px;
+border-radius:5px;
+margin-bottom:20px;
+}
+
+.section{
+display:none;
+background:white;
+padding:20px;
+border-radius:5px;
+box-shadow:0 0 6px rgba(0,0,0,0.1);
+}
+
+table{
+width:100%;
+border-collapse:collapse;
+margin-top:10px;
+}
+
+table,th,td{
+border:1px solid #ccc;
+}
+
+th,td{
+padding:8px;
+text-align:center;
+}
+
+/* CARDS */
+
+.cards{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(150px,1fr));
+gap:15px;
+}
+
+.card{
+background:#e9ecef;
+padding:20px;
+border-radius:8px;
+text-align:center;
+}
+
+/* LOGOUT */
+
+.logout{
+margin-top:20px;
+}
+
+.logout button{
+background:red;
+color:white;
+border:none;
+padding:10px;
+border-radius:5px;
+width:90%;
+margin-left:10px;
+cursor:pointer;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- SIDEBAR -->
+
+<div class="sidebar">
+
+<h2>Orang Tua</h2>
+
+<button onclick="showMenu('beranda')">🏠 Beranda</button>
+<button onclick="showMenu('dataanak')">👨‍🎓 Data Anak</button>
+<button onclick="showMenu('presensi')">📅 Presensi Anak</button>
+<button onclick="showMenu('nilai')">📝 Nilai / Asesmen</button>
+<button onclick="showMenu('jadwal')">🕒 Jadwal Pelajaran</button>
+<button onclick="showMenu('pengumuman')">📢 Pengumuman</button>
+<button onclick="showMenu('komunikasi')">💬 Komunikasi Guru</button>
+
+<div class="logout">
+<a href="index.html">
+<button>🚪 Keluar</button>
+</a>
+</div>
+
+</div>
+
+<!-- MAIN -->
+
+<div class="main">
+
+<div class="header">
+<h1>Dashboard Orang Tua</h1>
+<p>Pantau perkembangan belajar anak</p>
+</div>
+
+<!-- BERANDA -->
+
+<div id="beranda" class="section">
+
+<h2>Beranda</h2>
+
+<div class="cards">
+
+<div class="card">
+<h3>95%</h3>
+<p>Kehadiran</p>
+</div>
+
+<div class="card">
+<h3>88</h3>
+<p>Rata-rata Nilai</p>
+</div>
+
+<div class="card">
+<h3>3</h3>
+<p>Pengumuman Baru</p>
+</div>
+
+</div>
+
+</div>
+
+<!-- DATA ANAK -->
+
+<div id="dataanak" class="section">
+
+<h2>Data Anak</h2>
+
+<table>
+
+<tr>
+<th>Nama</th>
+<th>Kelas</th>
+<th>NIS</th>
+</tr>
+
+<tr>
+<td>Ahmad</td>
+<td>X IPA 1</td>
+<td>1001</td>
+</tr>
+
+</table>
+
+</div>
+
+<!-- PRESENSI -->
+
+<div id="presensi" class="section">
+
+<h2>Presensi Anak</h2>
+
+<table>
+
+<tr>
+<th>Tanggal</th>
+<th>Status</th>
+</tr>
+
+<tr>
+<td>10 Juni</td>
+<td>Hadir</td>
+</tr>
+
+<tr>
+<td>11 Juni</td>
+<td>Hadir</td>
+</tr>
+
+<tr>
+<td>12 Juni</td>
+<td>Izin</td>
+</tr>
+
+</table>
+
+</div>
+
+<!-- NILAI -->
+
+<div id="nilai" class="section">
+
+<h2>Nilai / Asesmen</h2>
+
+<table>
+
+<tr>
+<th>Mata Pelajaran</th>
+<th>Nilai</th>
+</tr>
+
+<tr>
+<td>Matematika</td>
+<td>85</td>
+</tr>
+
+<tr>
+<td>Bahasa Indonesia</td>
+<td>90</td>
+</tr>
+
+<tr>
+<td>IPA</td>
+<td>88</td>
+</tr>
+
+</table>
+
+</div>
+
+<!-- JADWAL -->
+
+<div id="jadwal" class="section">
+
+<h2>Jadwal Pelajaran</h2>
+
+<table>
+
+<tr>
+<th>Hari</th>
+<th>Jam</th>
+<th>Pelajaran</th>
+</tr>
+
+<tr>
+<td>Senin</td>
+<td>07:00</td>
+<td>Matematika</td>
+</tr>
+
+<tr>
+<td>Selasa</td>
+<td>07:00</td>
+<td>Bahasa Indonesia</td>
+</tr>
+
+</table>
+
+</div>
+
+<!-- PENGUMUMAN -->
+
+<div id="pengumuman" class="section">
+
+<h2>Pengumuman Sekolah</h2>
+
+<ul>
+
+<li>Ujian semester dimulai tanggal 10 Juni</li>
+<li>Libur sekolah tanggal 20 Juni</li>
+
+</ul>
+
+</div>
+
+<!-- KOMUNIKASI -->
+
+<div id="komunikasi" class="section">
+
+<h2>Komunikasi dengan Guru</h2>
+
+<p>Silakan hubungi wali kelas jika ada pertanyaan tentang perkembangan anak.</p>
+
+</div>
+
+</div>
+
+<script>
+
+function showMenu(id){
+
+let sections=document.querySelectorAll(".section");
+
+sections.forEach(function(sec){
+sec.style.display="none";
+});
+
+document.getElementById(id).style.display="block";
+
+}
+
+showMenu("beranda");
+
+</script>
+
+</body>
+</html>
+```

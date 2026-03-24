@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Kelola User Sekolah</title>
+
+<style>
+
+body{
+font-family:Arial;
+background:#eef2f7;
+padding:30px;
+}
+
+.box{
+background:white;
+padding:20px;
+border-radius:10px;
+width:500px;
+}
+
+input,select,button{
+width:100%;
+padding:10px;
+margin-top:10px;
+}
+
+button{
+background:#2c7be5;
+color:white;
+border:none;
+cursor:pointer;
+}
+
+button:hover{
+background:#1a68d1;
+}
+
+table{
+width:100%;
+margin-top:20px;
+border-collapse:collapse;
+}
+
+th,td{
+border:1px solid #ddd;
+padding:8px;
+text-align:center;
+}
+
+th{
+background:#f1f1f1;
+}
+
+.aksi button{
+width:auto;
+padding:5px 10px;
+margin:2px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h2>Kelola User Sekolah</h2>
+
+<select id="role" onchange="tampil()">
+<option value="admin">Admin</option>
+<option value="guru">Guru</option>
+<option value="siswa">Siswa</option>
+<option value="orangtua">Orang Tua</option>
+</select>
+
+<input type="text" id="username" placeholder="Username">
+
+<input type="password" id="password" placeholder="Password">
+
+<label>
+<input type="checkbox" onclick="lihatPassword()"> Lihat Password
+</label>
+
+<button onclick="simpan()">Simpan User</button>
+
+<input type="text" id="cari" placeholder="Cari user..." onkeyup="tampil()">
+
+<h3>Daftar User</h3>
+
+<table>
+<thead>
+<tr>
+<th>Username</th>
+<th>Password</th>
+<th>Aksi</th>
+</tr>
+</thead>
+
+<tbody id="listUser"></tbody>
+
+</table>
+
+</div>
+
+<script>
+
+let users = JSON.parse(localStorage.getItem("users")) || {
+admin:[],
+guru:[],
+siswa:[],
+orangtua:[]
+};
+
+let editIndex = -1;
+
+function simpan(){
+
+let role = document.getElementById("role").value;
+let username = document.getElementById("username").value;
+let password = document.getElementById("password").value;
+
+if(username=="" || password==""){
+alert("Isi username dan password");
+return;
+}
+
+if(editIndex==-1){
+
+users[role].push({
+username:username,
+password:password
+});
+
+}else{
+
+users[role][editIndex]={
+username:username,
+password:password
+};
+
+editIndex=-1;
+
+}
+
+localStorage.setItem("users",JSON.stringify(users));
+
+document.getElementById("username").value="";
+document.getElementById("password").value="";
+
+tampil();
+
+}
+
+function tampil(){
+
+let role=document.getElementById("role").value;
+let data=users[role];
+
+let cari=document.getElementById("cari").value.toLowerCase();
+
+let html="";
+
+for(let i=0;i<data.length;i++){
+
+if(data[i].username.toLowerCase().includes(cari)){
+
+html+=`
+<tr>
+<td>${data[i].username}</td>
+<td>${data[i].password}</td>
+<td class="aksi">
+<button onclick="edit(${i})">Edit</button>
+<button onclick="hapus(${i})">Hapus</button>
+</td>
+</tr>
+`;
+
+}
+
+}
+
+document.getElementById("listUser").innerHTML=html;
+
+}
+
+function edit(i){
+
+let role=document.getElementById("role").value;
+
+document.getElementById("username").value=users[role][i].username;
+document.getElementById("password").value=users[role][i].password;
+
+editIndex=i;
+
+}
+
+function hapus(i){
+
+let role=document.getElementById("role").value;
+
+if(confirm("Hapus user ini?")){
+
+users[role].splice(i,1);
+
+localStorage.setItem("users",JSON.stringify(users));
+
+tampil();
+
+}
+
+}
+
+function lihatPassword(){
+
+let p=document.getElementById("password");
+
+if(p.type==="password"){
+p.type="text";
+}else{
+p.type="password";
+}
+
+}
+
+tampil();
+
+</script>
+
+</body>
+</html>
